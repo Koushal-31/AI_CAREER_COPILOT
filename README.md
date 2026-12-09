@@ -11,7 +11,7 @@ A full-stack AI-powered resume analyzer and career roadmap generator built with 
 
 ## Tech Stack
 - **Backend:** Python, Flask, Gunicorn
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript, Jinja2
+- **Frontend:** HTML5, CSS3, Jinja2
 - **Database:** TiDB Cloud (Serverless MySQL) with SQLAlchemy ORM & PyMySQL
 - **AI / LLM:** OpenAI Python SDK connected to Groq API
 
@@ -19,6 +19,7 @@ A full-stack AI-powered resume analyzer and career roadmap generator built with 
 1. Clone the repository:
 
        git clone https://github.com/Koushal-31/AI_CAREER_COPILOT.git
+       cd AI_CAREER_COPILOT
 
 2. Create and activate a virtual environment, then install dependencies:
 
