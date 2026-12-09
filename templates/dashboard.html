@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Welcome, {{ user }}</h2>
+
+<div class="card">
+    <h3>Resume Analyser</h3>
+    <form method="POST" enctype="multipart/form-data" id="analyze-form">
+        <div class="form-group">
+            <label for="resume">Paste Resume Text (Optional)</label>
+            <textarea id="resume" name="resume" placeholder="Paste your resume text here..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="file">Or Upload Resume (PDF / DOCX)</label>
+            <input type="file" id="file" name="file" accept=".pdf,.docx">
+        </div>
+
+        <div class="form-group">
+            <label for="role">Target Role / What do you want to become?</label>
+            <input 
+                type="text" 
+                id="role" 
+                name="role" 
+                list="role-suggestions" 
+                placeholder="e.g. Data Analyst, Backend Developer, Software Engineer" 
+                required
+            >
+            <datalist id="role-suggestions">
+                <option value="Data Analyst">
+                <option value="Python Backend Developer">
+                <option value="Full Stack Developer">
+                <option value="Business Analyst">
+                <option value="Machine Learning Engineer">
+            </datalist>
+        </div>
+
+        <button type="submit" id="analyze-btn">Analyze Resume</button>
+    </form>
+</div>
+
+{% if result %}
+    {% if result.error %}
+        <div class="card error-card">
+            <p class="error-text">Error: {{ result.error }}</p>
+        </div>
+    {% else %}
+        <div class="results-grid">
+            <div class="card">
+                <h3>Matched Skills</h3>
+                <div class="tag-list">
+                    {% for s in result.get("skills", []) %}
+                        <span class="tag tag-success">{{ s }}</span>
+                    {% else %}
+                        <p class="sub-text">No matching skills detected.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Missing Skills (Gaps)</h3>
+                <div class="tag-list">
+                    {% for s in result.get("missing_skills", []) %}
+                        <span class="tag tag-warning">{{ s }}</span>
+                    {% else %}
+                        <p class="sub-text">No major skill gaps found.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Learning Roadmap</h3>
+            <ul class="styled-list">
+                {% for s in result.get("roadmap", []) %}
+                    <li>{{ s }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Interview Questions</h3>
+            <ul class="styled-list">
+                {% for s in result.get("interview_questions", []) %}
+                    <li>{{ s }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+{% endif %}
+
+<script>
+    document.getElementById("analyze-form").addEventListener("submit", function () {
+        const btn = document.getElementById("analyze-btn");
+        btn.disabled = true;
+        btn.textContent = "Analyzing Resume...";
+        btn.style.opacity = "0.75";
+    });
+</script>
+
+{% endblock %}
