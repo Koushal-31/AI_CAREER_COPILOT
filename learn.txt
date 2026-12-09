@@ -1,8 +1,0 @@
-venv (virtual enviroment)
-
-all projects same packages
-
-pip install flask sqlalchemy pymysql openai pyPDF2 python-docx
-
-1- Steps-  setup
-2- database connection
