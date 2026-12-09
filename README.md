@@ -2,7 +2,7 @@
 
 A full-stack AI-powered resume analyzer and career roadmap generator built with Python, Flask, SQLAlchemy, TiDB Cloud, and the Groq LLM API.
 
-**Live Demo:** [https://ai-career-copilot.onrender.com](https://ai-career-copilot.onrender.com)
+**Live Demo:** https://ai-career-copilot-e6lc.onrender.com
 
 ## Key Features
 - **Resume Parsing:** Extracts text from uploaded `.pdf` and `.docx` resumes using `PyPDF2` and `python-docx`.
